@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.cream-chocolate" path="/org/gnome/shell/extensions/cream-chocolate/">
+    <key name="line-overhang" type="i">
+      <range min="0" max="24"/>
+      <default>8</default>
+      <summary>网格线伸出边框的长度（像素）</summary>
+    </key>
+    <key name="line-color" type="s">
+      <default>''</default>
+      <summary>自定义格线颜色，留空时跟随主题</summary>
+    </key>
+  </schema>
+</schemalist>
