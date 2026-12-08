@@ -9,7 +9,7 @@
 需要 GNOME Shell 51、User Themes 扩展以及 `glib-compile-schemas`。
 
 1. 在本仓库执行 `./install.sh`。安装脚本会将扩展和设置架构写入当前用户的扩展目录。
-2. 重新登录，在 **GNOME 扩展** 中启用 **Cream & Chocolate Grid**。如已启用 Chisel Grid，先停用它，避免重复绘制。
+2. 重新登录，在 **GNOME 扩展** 中启用 **Cream & Chocolate Grid**。如已启用其他应用网格格线扩展，先停用它，避免重复绘制。
 
 ## 设置
 
@@ -20,4 +20,4 @@
 
 两项都可以单独恢复默认值，修改后立即生效。
 
-格线绘制沿用 Chisel Grid 根据图标位置绘制的方式。项目采用 GPL-3.0-or-later 许可。[许可全文](LICENSE)
+格线根据图标位置绘制，使外围与中间格子等宽等高。项目采用 GPL-3.0-or-later 许可。[许可全文](LICENSE)

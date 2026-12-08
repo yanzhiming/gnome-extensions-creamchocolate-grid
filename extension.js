@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// 应用格线沿用 Chisel Grid 根据图标位置绘制的方式。
+// 应用格线根据图标位置绘制，使外围与中间格子等宽等高。
 
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
