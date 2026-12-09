@@ -3,7 +3,7 @@
   <schema id="org.gnome.shell.extensions.cream-chocolate" path="/org/gnome/shell/extensions/cream-chocolate/">
     <key name="line-overhang" type="i">
       <range min="0" max="24"/>
-      <default>8</default>
+      <default>12</default>
       <summary>网格线伸出边框的长度（像素）</summary>
     </key>
     <key name="line-color" type="s">
