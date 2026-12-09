@@ -1,7 +1,7 @@
 {
   "uuid": "cream-chocolate@local",
   "name": "Cream & Chocolate Grid",
-  "description": "在应用抽屉和文件夹里绘制格线，并为整格悬浮高亮添加过渡。",
+  "description": "为应用抽屉、文件夹和 Dash 提供格线与图标阴影。",
   "shell-version": ["51"],
   "settings-schema": "org.gnome.shell.extensions.cream-chocolate",
   "version": 4

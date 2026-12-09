@@ -12,13 +12,13 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 const THEME_NAMES = ['Cream-Chocolate', 'Cream-Chocolate-Dark'];
 const USER_THEMES = 'user-theme@gnome-shell-extensions.gcampax.github.com';
 const FULL_CELL_HOVER = 'cream-chocolate-full-cell-hover';
-const ICON_SHADOW = 'cream-chocolate-icon-shadow';
+const DEFAULT_SHADOW_COLOR = 'rgba(0, 0, 0, 0.4)';
 
 export default class CreamChocolateGrid extends Extension {
     enable() {
         this._grids = new Map();
         this._shadowOwner = new St.Widget();
-        this._shadowedIcons = new Set();
+        this._shadowedIcons = new Map();
         this._iconSources = new Set();
         this._dashBox = null;
         this._gridSettings = this.getSettings();
@@ -61,6 +61,14 @@ export default class CreamChocolateGrid extends Extension {
             color: hasColor ? color : null,
             overhang: this._gridSettings.get_int('line-overhang'),
         };
+        const shadowSize = this._gridSettings.get_int('icon-shadow-size');
+        const customColor = this._gridSettings.get_string('icon-shadow-color');
+        const [hasShadowColor] = Cogl.Color.from_string(customColor);
+        const shadowColor = hasShadowColor ? customColor : DEFAULT_SHADOW_COLOR;
+        this._iconShadow = this._gridSettings.get_boolean('icon-shadow')
+            ? `icon-shadow: 0 ${Math.round(shadowSize / 2)}px ${shadowSize}px ${shadowColor};`
+            : null;
+        this._updateIconShadows();
         for (const area of this._grids.values())
             area.queue_repaint();
     }
@@ -79,13 +87,30 @@ export default class CreamChocolateGrid extends Extension {
             if (this._shadowedIcons.has(actor))
                 return;
 
-            this._shadowedIcons.add(actor);
-            actor.add_style_class_name(ICON_SHADOW);
+            // 记录图标原有的内联样式，停用或关闭阴影时恢复。
+            this._shadowedIcons.set(actor, actor.get_style() ?? '');
+            this._applyIconShadow(actor);
             actor.connectObject('destroy', () => this._shadowedIcons.delete(actor), this._shadowOwner);
             return;
         }
         for (let child = actor.get_first_child(); child; child = child.get_next_sibling())
             this._shadowIcon(child);
+    }
+
+    _applyIconShadow(icon) {
+        const original = this._shadowedIcons.get(icon) ?? '';
+        if (!this._iconShadow) {
+            icon.set_style(original);
+            return;
+        }
+        icon.set_style(original
+            ? `${original} ${this._iconShadow}`
+            : this._iconShadow);
+    }
+
+    _updateIconShadows() {
+        for (const icon of this._shadowedIcons.keys())
+            this._applyIconShadow(icon);
     }
 
     _shadowIconSource(source) {
@@ -101,8 +126,8 @@ export default class CreamChocolateGrid extends Extension {
     }
 
     _clearShadows() {
-        for (const icon of this._shadowedIcons)
-            icon.remove_style_class_name(ICON_SHADOW);
+        for (const [icon, original] of this._shadowedIcons)
+            icon.set_style(original);
         this._shadowedIcons.clear();
 
         for (const source of this._iconSources) {

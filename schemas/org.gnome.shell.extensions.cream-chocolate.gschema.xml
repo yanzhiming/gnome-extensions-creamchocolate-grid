@@ -10,5 +10,18 @@
       <default>''</default>
       <summary>自定义格线颜色，留空时跟随主题</summary>
     </key>
+    <key name="icon-shadow" type="b">
+      <default>true</default>
+      <summary>为应用图标显示阴影</summary>
+    </key>
+    <key name="icon-shadow-size" type="i">
+      <range min="1" max="12"/>
+      <default>4</default>
+      <summary>图标阴影大小（像素）</summary>
+    </key>
+    <key name="icon-shadow-color" type="s">
+      <default>''</default>
+      <summary>自定义图标阴影颜色，留空时使用黑色</summary>
+    </key>
   </schema>
 </schemalist>
