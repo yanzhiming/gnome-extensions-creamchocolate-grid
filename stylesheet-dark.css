@@ -1,0 +1,149 @@
+/* Window List 覆盖样式（深色）。手写维护，配色取自 creamchocolate 主题的调色板。 */
+#panel.bottom-panel.solid {
+  background-color: #302822 !important;
+  /* 顶栏底部那条 1px 细线已按反馈去掉，底栏这条同理由扩展写死，一并去掉。 */
+  border-top-width: 0 !important;
+}
+
+#panel.bottom-panel .window-button > StWidget {
+  color: #F8F3E8 !important;
+  /* 未激活按钮默认带一点底色，像任务条那样每个按钮是一块浅色片。 */
+  background-color: rgba(248, 243, 232, 0.06) !important;
+  /* 50% 圆角：半径给足，按钮两端呈半圆。 */
+  border-radius: 999px !important;
+  /* 悬停/按下底色渐变，和主题里通知卡片、菜单项一致的 150ms。 */
+  transition-duration: 150ms;
+}
+
+#panel.bottom-panel .window-button:hover > StWidget {
+  background-color: rgba(248, 243, 232, 0.2) !important;
+}
+
+#panel.bottom-panel .window-button:active > StWidget,
+#panel.bottom-panel .window-button:focus > StWidget {
+  background-color: rgba(248, 243, 232, 0.28) !important;
+}
+
+#panel.bottom-panel .window-button.focused > StWidget {
+  background-color: rgb(105, 92, 79) !important;
+  color: #F8F3E8 !important;
+}
+
+#panel.bottom-panel .window-button.focused:hover > StWidget {
+  background-color: rgb(112, 100, 87) !important;
+}
+
+#panel.bottom-panel .window-button.focused:active > StWidget {
+  background-color: rgb(119, 107, 94) !important;
+}
+
+#panel.bottom-panel .window-button.minimized > StWidget {
+  color: rgb(160, 154, 145) !important;
+  background-color: rgba(248, 243, 232, 0.03) !important;
+}
+
+/* 原先把 :active 也并进上面这条透明规则，hover 与按下都被它盖掉，这里单独给状态。 */
+#panel.bottom-panel .window-button.minimized:hover > StWidget {
+  background-color: rgba(248, 243, 232, 0.14) !important;
+}
+
+#panel.bottom-panel .window-button.minimized:active > StWidget {
+  background-color: rgba(248, 243, 232, 0.2) !important;
+}
+
+#panel.bottom-panel .window-list .placeholder {
+  border-color: rgba(248, 243, 232, 0.14) !important;
+}
+
+#panel.bottom-panel .window-button-abstract-label {
+  background-color: rgb(192, 186, 177) !important;
+}
+
+#panel.bottom-panel .window-button-attention-indicator {
+  background-color: #E2CCB0 !important;
+}
+
+#panel.bottom-panel .window-button.minimized .window-button-attention-indicator {
+  background-color: rgba(226, 204, 176, 0.4) !important;
+}
+
+/* 拖拽中的标题 actor 由拖拽控制器挂到 uiGroup，不在底栏里。 */
+.window-button-drag-actor {
+  background-color: rgb(54, 46, 40) !important;
+  border-color: rgba(248, 243, 232, 0.14) !important;
+}
+
+/* 工作区指示器：name-label 的底色被扩展用 !important 写死。 */
+#panel.bottom-panel .window-list-workspace-indicator.name-label {
+  box-shadow: none !important;
+}
+
+#panel.bottom-panel .window-list-workspace-indicator.name-label:hover,
+#panel.bottom-panel .window-list-workspace-indicator.name-label:focus {
+  box-shadow: inset 0 0 0 100px rgba(248, 243, 232, 0.1) !important;
+}
+
+#panel.bottom-panel .window-list-workspace-indicator.name-label:active,
+#panel.bottom-panel .window-list-workspace-indicator.name-label:active:hover {
+  box-shadow: inset 0 0 0 100px rgba(248, 243, 232, 0.14) !important;
+}
+
+/* 工作区缩略图与窗口预览都不画边框，激活状态改用底色区分。 */
+#panel.bottom-panel .window-list-workspace-indicator .workspace {
+  background-color: rgb(62, 54, 48) !important;
+  border-width: 0 !important;
+}
+
+#panel.bottom-panel .window-list-workspace-indicator .workspace.active {
+  background-color: rgba(248, 243, 232, 0.06) !important;
+  /* 底部激活指示条：用内阴影画，不占布局。 */
+  box-shadow: inset 0 -1px 0 0 #E2CCB0 !important;
+  /* 指示条两端不要圆角。St 不认 border-bottom-*-radius，只能整个缩略图取直角。 */
+  border-radius: 0 !important;
+}
+
+#panel.bottom-panel .window-list-workspace-indicator .workspace:hover {
+  background-color: rgba(248, 243, 232, 0.1) !important;
+}
+
+#panel.bottom-panel .window-list-workspace-indicator .workspace:active {
+  background-color: rgba(248, 243, 232, 0.2) !important;
+}
+
+#panel.bottom-panel .window-list-workspace-indicator .workspace.active:hover {
+  background-color: rgba(248, 243, 232, 0.2) !important;
+}
+
+#panel.bottom-panel .window-list-workspace-indicator .workspace.active:active {
+  background-color: rgba(248, 243, 232, 0.28) !important;
+}
+
+#panel.bottom-panel .window-list-workspace-indicator-window-preview {
+  background-color: rgba(248, 243, 232, 0.14) !important;
+  border-width: 0 !important;
+}
+
+#panel.bottom-panel .window-list-workspace-indicator-window-preview.active {
+  background-color: rgba(248, 243, 232, 0.28) !important;
+}
+
+/* 工作区菜单是弹出菜单，不在底栏里。 */
+.window-list-workspace-indicator-menu .editable-menu-item .icon-button.flat {
+  background-color: transparent !important;
+}
+.window-list-workspace-indicator-menu .editable-menu-item .icon-button.flat:hover {
+  background-color: rgba(248, 243, 232, 0.1) !important;
+}
+.window-list-workspace-indicator-menu .editable-menu-item .icon-button.flat:active {
+  background-color: rgba(248, 243, 232, 0.14) !important;
+}
+.window-list-workspace-indicator-menu .editable-menu-item .icon-button.flat:checked {
+  color: #F8F3E8 !important;
+  background-color: rgb(105, 92, 79) !important;
+}
+.window-list-workspace-indicator-menu .editable-menu-item .icon-button.flat:checked:hover {
+  background-color: rgb(112, 100, 87) !important;
+}
+.window-list-workspace-indicator-menu .editable-menu-item .icon-button.flat:checked:active {
+  background-color: rgb(119, 107, 94) !important;
+}

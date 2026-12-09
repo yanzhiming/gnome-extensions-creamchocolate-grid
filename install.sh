@@ -6,7 +6,7 @@ project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 extension_dir="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/cream-chocolate@local"
 schema=org.gnome.shell.extensions.cream-chocolate.gschema.xml
 
-for file in extension.js prefs.js metadata.json; do
+for file in extension.js prefs.js metadata.json stylesheet-light.css stylesheet-dark.css; do
   install -Dm644 "$project_dir/$file" "$extension_dir/$file"
 done
 

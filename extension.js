@@ -16,6 +16,7 @@ const DEFAULT_SHADOW_COLOR = 'rgba(0, 0, 0, 0.4)';
 
 export default class CreamChocolateGrid extends Extension {
     enable() {
+        this._moveToEndOfExtensionList();
         this._grids = new Map();
         this._shadowOwner = new St.Widget();
         this._shadowedIcons = new Map();
@@ -52,6 +53,26 @@ export default class CreamChocolateGrid extends Extension {
         this._clearGrids();
         this._shadowOwner.destroy();
         this._shadowOwner = null;
+    }
+
+    // Shell 按扩展表顺序加载各扩展的样式表，后加载的会盖掉先加载的。
+    // Window List 的样式表写死了一套灰阶，本扩展的 stylesheet-*.css 必须排在它后面，
+    // 否则覆盖不生效；把自己挪到扩展表末尾再重载一次主题。
+    _moveToEndOfExtensionList() {
+        const extensions = Main.extensionManager?._extensions;
+        const self = extensions?.get?.(this.uuid);
+        if (!self) {
+            log('cream-chocolate: 拿不到扩展表，样式表顺序无法调整');
+            return;
+        }
+        extensions.delete(this.uuid);
+        extensions.set(this.uuid, self);
+        log(`cream-chocolate: 已排到扩展表末尾，尾部顺序 ${[...extensions.keys()].slice(-3).join(' | ')}`);
+        try {
+            Main.loadTheme();
+        } catch (e) {
+            logError(e);
+        }
     }
 
     _updateAppearance() {
