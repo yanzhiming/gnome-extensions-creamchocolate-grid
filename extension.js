@@ -12,10 +12,15 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 const THEME_NAMES = ['Cream-Chocolate', 'Cream-Chocolate-Dark'];
 const USER_THEMES = 'user-theme@gnome-shell-extensions.gcampax.github.com';
 const FULL_CELL_HOVER = 'cream-chocolate-full-cell-hover';
+const ICON_SHADOW = 'cream-chocolate-icon-shadow';
 
 export default class CreamChocolateGrid extends Extension {
     enable() {
         this._grids = new Map();
+        this._shadowOwner = new St.Widget();
+        this._shadowedIcons = new Set();
+        this._iconSources = new Set();
+        this._dashBox = null;
         this._gridSettings = this.getSettings();
         this._appearanceChangedId = this._gridSettings.connect('changed', () => this._updateAppearance());
         this._updateAppearance();
@@ -45,6 +50,8 @@ export default class CreamChocolateGrid extends Extension {
             this._shellTheme = null;
         }
         this._clearGrids();
+        this._shadowOwner.destroy();
+        this._shadowOwner = null;
     }
 
     _updateAppearance() {
@@ -63,6 +70,60 @@ export default class CreamChocolateGrid extends Extension {
             view.remove_style_class_name(FULL_CELL_HOVER);
             area.destroy();
         }
+        this._clearShadows();
+    }
+
+    // icon-shadow 不会从父节点继承，需要直接加在 St.Icon 上。
+    _shadowIcon(actor) {
+        if (actor instanceof St.Icon) {
+            if (this._shadowedIcons.has(actor))
+                return;
+
+            this._shadowedIcons.add(actor);
+            actor.add_style_class_name(ICON_SHADOW);
+            actor.connectObject('destroy', () => this._shadowedIcons.delete(actor), this._shadowOwner);
+            return;
+        }
+        for (let child = actor.get_first_child(); child; child = child.get_next_sibling())
+            this._shadowIcon(child);
+    }
+
+    _shadowIconSource(source) {
+        if (!source?._iconBin || this._iconSources.has(source))
+            return;
+
+        this._iconSources.add(source);
+        this._shadowIcon(source);
+        source.connectObject('destroy', () => this._iconSources.delete(source), this._shadowOwner);
+        // 图标在尺寸变化或文件夹内容更新时会重建，重建后重新加阴影。
+        source._iconBin.connectObject('child-added',
+            (_bin, icon) => this._shadowIcon(icon), this._shadowOwner);
+    }
+
+    _clearShadows() {
+        for (const icon of this._shadowedIcons)
+            icon.remove_style_class_name(ICON_SHADOW);
+        this._shadowedIcons.clear();
+
+        for (const source of this._iconSources) {
+            source._iconBin?.disconnectObject(this._shadowOwner);
+            source.disconnectObject(this._shadowOwner);
+        }
+        this._iconSources.clear();
+
+        this._dashBox?.disconnectObject(this._shadowOwner);
+        this._dashBox = null;
+    }
+
+    _addDash(dash) {
+        if (!dash?._box || this._dashBox === dash._box)
+            return;
+
+        this._dashBox = dash._box;
+        const watchItem = item => this._shadowIconSource(item.child?.icon);
+        for (const item of dash._box.get_children())
+            watchItem(item);
+        dash._box.connectObject('child-added', (_box, item) => watchItem(item), this._shadowOwner);
     }
 
     _updateGrids() {
@@ -71,7 +132,10 @@ export default class CreamChocolateGrid extends Extension {
             return;
         }
 
-        const appDisplay = Main.overview._overview?.controls?.appDisplay;
+        const controls = Main.overview._overview?.controls;
+        this._addDash(controls?.dash);
+
+        const appDisplay = controls?.appDisplay;
         if (!appDisplay || this._grids.has(appDisplay))
             return;
 
@@ -106,6 +170,8 @@ export default class CreamChocolateGrid extends Extension {
         const watchTile = tile => {
             if (highlights.has(tile) || !tile.has_style_class_name?.('overview-tile'))
                 return;
+
+            this._shadowIconSource(tile.icon);
 
             const strength = () => tile.hover ? (tile.pressed ? 2 : 1) : 0;
             const fade = new St.Adjustment({actor: area, upper: 2, value: strength()});

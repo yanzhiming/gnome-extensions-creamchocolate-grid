@@ -1,0 +1,6 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* 与 apps-menu 的 icon-dropshadow 相同，为图标添加底部阴影。 */
+
+.cream-chocolate-icon-shadow {
+    icon-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
