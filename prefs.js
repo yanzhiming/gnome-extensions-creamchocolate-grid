@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
 import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';

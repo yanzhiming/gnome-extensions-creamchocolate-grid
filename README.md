@@ -47,4 +47,4 @@ gnome-extensions prefs cream-chocolate@local
 
 ## 许可
 
-项目采用 Apache-2.0 许可，详见 [LICENSE](LICENSE)。
+项目采用 MITNC-1.0（MIT + NO CLAUDE License）许可，详见 [LICENSE](LICENSE)。

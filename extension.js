@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // 应用格线根据图标位置绘制，使外围与中间格子等宽等高。
 
 import Clutter from 'gi://Clutter';
