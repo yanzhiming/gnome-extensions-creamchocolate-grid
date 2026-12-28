@@ -32,7 +32,7 @@
 入口：**GNOME 扩展 → Cream & Chocolate Grid → 设置**，或在终端运行：
 
 ```bash
-gnome-extensions prefs cream-chocolate@local
+gnome-extensions prefs cream-chocolate@yanzhiming.com
 ```
 
 | 设置 | 范围 / 默认 | 说明 |
